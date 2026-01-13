@@ -38,3 +38,27 @@ def get_kop_ang_by_id(name):
         )
 
     return result
+
+@frappe.whitelist(allow_guest=True)
+def create_kop_ang(nama, nik, tanggal, status=None, simpanan=None):
+    import json
+    
+    data = {
+        "doctype": "Kop_ang",
+        "nama": nama,
+        "nik": nik,
+        "tanggal": tanggal,
+        "status": status
+    }
+    
+    doc = frappe.get_doc(data)
+    
+    if simpanan:
+        if isinstance(simpanan, str):
+            simpanan = json.loads(simpanan)
+        
+        for item in simpanan:
+            doc.append("simpanan", item)
+    
+    doc.insert(ignore_permissions=True)
+    return doc
