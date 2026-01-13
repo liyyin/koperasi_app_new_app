@@ -62,3 +62,23 @@ def create_kop_ang(nama, nik, tanggal, status=None, simpanan=None):
     
     doc.insert(ignore_permissions=True)
     return doc
+
+@frappe.whitelist(allow_guest=True, methods=["PUT", "PATCH"])
+def update_kop_ang(name, status=None, tanggal=None):
+    doc = frappe.get_doc("Kop_ang", name)
+    if status:
+        doc.status = status
+    if tanggal:
+        doc.tanggal = tanggal
+    doc.save(ignore_permissions=True)
+    return doc
+
+@frappe.whitelist(allow_guest=True)
+def add_simpanan(kop_ang, type_simpanan, jumlah):
+    doc = frappe.get_doc("Kop_ang", kop_ang)
+    doc.append("simpanan", {
+        "type_simpanan": type_simpanan,
+        "jumlah": jumlah
+    })
+    doc.save(ignore_permissions=True)
+    return doc
