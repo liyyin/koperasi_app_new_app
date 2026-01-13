@@ -1,0 +1,56 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-01-12 11:26:22.770795",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_rnx7",
+  "type_simpanan",
+  "jumlah",
+  "modiefied_date"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_rnx7",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "type_simpanan",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Type",
+   "options": "Pokok\nWajib",
+   "reqd": 1
+  },
+  {
+   "fieldname": "jumlah",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Jumlah",
+   "reqd": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "modiefied_date",
+   "fieldtype": "Date",
+   "label": "Modified-Date",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-01-13 13:41:19.887123",
+ "modified_by": "Administrator",
+ "module": "simpanan",
+ "name": "simpanan_pkpk",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
