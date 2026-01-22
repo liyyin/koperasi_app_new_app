@@ -11,8 +11,7 @@
   "nama",
   "nik",
   "tanggal",
-  "status",
-  "simpanan"
+  "status"
  ],
  "fields": [
   {
@@ -48,18 +47,12 @@
    "in_list_view": 1,
    "label": "status",
    "options": "Aktif\nNonAktif"
-  },
-  {
-   "fieldname": "simpanan",
-   "fieldtype": "Table",
-   "label": "simpanan",
-   "options": "simpanan_pkpk"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-01-13 11:27:41.288808",
+ "modified": "2026-01-19 11:04:39.637529",
  "modified_by": "Administrator",
  "module": "Koperasi",
  "name": "Kop_ang",
